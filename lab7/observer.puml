@@ -1,0 +1,26 @@
+@startuml
+title Observer: выдача локомотива из ремонта (Вариант 2)
+
+interface ReleaseListener {
+  +onLocomotiveReleased(depotName, locomotiveNumber, repairType) : void
+}
+
+class LocomotiveDepot {
+  -depotName : String
+  -listeners : List<ReleaseListener>
+  +addListener(listener) : void
+  +removeListener(listener) : void
+  +releaseLocomotive(locomotiveNumber, repairType) : void
+}
+
+class DepotBoardListener
+class RepairLogListener
+class DispatchNotifierListener
+class AsuTransferListener
+
+LocomotiveDepot o--> ReleaseListener : оповещает
+ReleaseListener <|.. DepotBoardListener
+ReleaseListener <|.. RepairLogListener
+ReleaseListener <|.. DispatchNotifierListener
+ReleaseListener <|.. AsuTransferListener
+@enduml

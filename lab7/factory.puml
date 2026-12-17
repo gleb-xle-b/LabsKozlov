@@ -1,0 +1,47 @@
+@startuml
+title Factory Method: виды ремонта в локомотивном депо (Вариант 2)
+
+interface LocomotiveRepair {
+  +repairCode() : String
+  +locomotiveNumber() : String
+  +normHours() : double
+  +description() : String
+}
+
+abstract class RepairCreator {
+  +{abstract} createRepair(locomotiveNumber, normHours) : LocomotiveRepair
+}
+
+class MaintenanceTO2
+class CurrentRepairTR1
+class CurrentRepairTR2
+class CapitalRepairKR1
+
+class TO2RepairCreator {
+  +createRepair(locomotiveNumber, normHours) : LocomotiveRepair
+}
+class TR1RepairCreator {
+  +createRepair(locomotiveNumber, normHours) : LocomotiveRepair
+}
+class TR2RepairCreator {
+  +createRepair(locomotiveNumber, normHours) : LocomotiveRepair
+}
+class KR1RepairCreator {
+  +createRepair(locomotiveNumber, normHours) : LocomotiveRepair
+}
+
+LocomotiveRepair <|.. MaintenanceTO2
+LocomotiveRepair <|.. CurrentRepairTR1
+LocomotiveRepair <|.. CurrentRepairTR2
+LocomotiveRepair <|.. CapitalRepairKR1
+
+RepairCreator <|-- TO2RepairCreator
+RepairCreator <|-- TR1RepairCreator
+RepairCreator <|-- TR2RepairCreator
+RepairCreator <|-- KR1RepairCreator
+
+TO2RepairCreator ..> MaintenanceTO2 : создаёт
+TR1RepairCreator ..> CurrentRepairTR1 : создаёт
+TR2RepairCreator ..> CurrentRepairTR2 : создаёт
+KR1RepairCreator ..> CapitalRepairKR1 : создаёт
+@enduml
